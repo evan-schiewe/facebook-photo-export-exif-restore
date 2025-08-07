@@ -1,19 +1,20 @@
 [project]
-name = "facebook-photo-export-exif-restore"
+name = "fb-exif-restore"
 version = "0.2.0"
 description = "Parse facebook photo exports and restore EXIF data."
 readme = "README.md"
 
 requires-python = ">=3.13.0"
-dependencies = [
-    "pillow>=11.0.0",
-    "piexif",
-    "typer>=0.16.0",
-]
+dependencies = ["pillow>=11.0.0", "piexif", "typer>=0.16.0"]
 [dependency-groups]
-dev = [
-    "ruff>=0.12",
-]
+dev = ["ruff>=0.12"]
+
+[project.scripts]
+restore-exif = "fb_exif_restore:app"
+
+[build-system]
+requires = ["uv_build>=0.8.5,<0.9.0"]
+build-backend = "uv_build"
 
 [tool.ruff]
 line-length = 120

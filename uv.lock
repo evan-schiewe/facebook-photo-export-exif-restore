@@ -23,9 +23,9 @@ wheels = [
 ]
 
 [[package]]
-name = "facebook-photo-export-exif-restore"
+name = "fb-exif-restore"
 version = "0.2.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "piexif" },
     { name = "pillow" },

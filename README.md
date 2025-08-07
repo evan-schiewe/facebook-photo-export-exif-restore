@@ -1,27 +1,28 @@
 # Facebook Photo Export - add EXIF data
 
-Facebook scrubs all EXIF data from uploaded images.  If you want to export them at any point, they'll be missing the original dates.
+Facebook scrubs all EXIF data from uploaded images. If you want to export them at any point, they'll be missing the original dates.
 
-This script attempts to parse the exported files to obtain a date and a description, then inserts it into the EXIF data for the relevant image.  This allows any photo management software to sort them by date.
+This script attempts to parse the exported files to obtain a date and a description, then inserts it into the EXIF data for the relevant image. This allows any photo management software to sort them by date.
 
 Caveats:
 
-* The dates Facebook provides are the date and time the image was uploaded, not when it was taken.
-* Currently, the script only attempts to pull a description if a JSON dump is provided.
-
-Using the JSON export is preferred.
+- The dates Facebook provides are the date and time the image was uploaded, not when it was taken.
+- Videos are more limited:
+  - Processing videos requires ffmpeg to be installed and available on the path
+  - Processing videos writes a copy of the video, the replaces the original with the new copy. This can take a while and isn't guaranteed to be safe.
 
 ## Usage
 
 ```sh
-python ./update_exif.py --force-replace <export_directory>
+uv run restore-exif --help
+uv run restore-exif [OPTIONS] PATH
 ```
 
-`export_directory` is the top level folder of the Facebook export - it should contain a folder called "photos_and_videos".
+`PATH` is the top level folder of the Facebook export.
 
 ## Setup
 
 ```sh
 uv sync
-uv run update_exif.py
+uv run restore-exif
 ```
